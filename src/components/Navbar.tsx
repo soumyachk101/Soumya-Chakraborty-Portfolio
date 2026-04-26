@@ -40,7 +40,7 @@ const Navbar = () => {
         <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'bg-paper py-3 border-b-4 border-pencil shadow-[0_4px_0_0_#2d2d2d]' : 'bg-transparent py-5'}`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center">
-                    <a href="#home" className="text-4xl font-heading font-black tracking-tighter hover:-rotate-2 transition-transform text-pencil">
+                    <a href="#home" className={`text-4xl font-heading font-black tracking-tighter hover:-rotate-2 transition-all duration-300 ${scrolled ? 'text-pencil' : 'text-white drop-shadow-lg'}`}>
                         SC.
                     </a>
 
@@ -53,7 +53,7 @@ const Navbar = () => {
                                     key={link.name}
                                     href={link.href}
                                     className={`px-3 py-1 text-xl font-bold transition-all duration-300 relative group ${
-                                        isActive ? 'text-accent' : 'text-pencil hover:text-accent hover:-translate-y-1'
+                                        isActive ? 'text-accent' : (scrolled ? 'text-pencil hover:text-accent hover:-translate-y-1' : 'text-white/90 hover:text-accent hover:-translate-y-1 drop-shadow-lg')
                                     }`}
                                 >
                                     {link.name}
@@ -67,12 +67,12 @@ const Navbar = () => {
                             );
                         })}
                         
-                        <div className="flex items-center gap-4 ml-4 pl-4 border-l-4 border-dashed border-muted">
+                        <div className={`flex items-center gap-4 ml-4 pl-4 border-l-4 border-dashed transition-colors duration-300 ${scrolled ? 'border-muted' : 'border-white/30'}`}>
                             <div className="flex items-center space-x-2">
-                                <a href="https://github.com/soumyachk101" target="_blank" rel="noreferrer" className="p-2 border-2 border-pencil rounded-full text-pencil hover:bg-accent hover:text-white transition-all hover:rotate-6 shadow-[2px_2px_0_0_#2d2d2d] hover:shadow-[1px_1px_0_0_#2d2d2d] hover:translate-x-[1px] hover:translate-y-[1px]">
+                                <a href="https://github.com/soumyachk101" target="_blank" rel="noreferrer" className={`p-2 border-2 rounded-full transition-all hover:rotate-6 hover:translate-x-[1px] hover:translate-y-[1px] ${scrolled ? 'border-pencil text-pencil hover:bg-accent hover:text-white shadow-[2px_2px_0_0_#2d2d2d] hover:shadow-[1px_1px_0_0_#2d2d2d]' : 'border-white/40 text-white hover:bg-accent hover:border-accent hover:text-white'}`}>
                                     <Github size={20} strokeWidth={2.5} />
                                 </a>
-                                <a href="https://www.linkedin.com/in/soumya-chakraborty-102b24399" target="_blank" rel="noreferrer" className="p-2 border-2 border-pencil rounded-full text-pencil hover:bg-secondary hover:text-white transition-all hover:-rotate-6 shadow-[2px_2px_0_0_#2d2d2d] hover:shadow-[1px_1px_0_0_#2d2d2d] hover:translate-x-[1px] hover:translate-y-[1px]">
+                                <a href="https://www.linkedin.com/in/soumya-chakraborty-102b24399" target="_blank" rel="noreferrer" className={`p-2 border-2 rounded-full transition-all hover:-rotate-6 hover:translate-x-[1px] hover:translate-y-[1px] ${scrolled ? 'border-pencil text-pencil hover:bg-secondary hover:text-white shadow-[2px_2px_0_0_#2d2d2d] hover:shadow-[1px_1px_0_0_#2d2d2d]' : 'border-white/40 text-white hover:bg-secondary hover:border-secondary hover:text-white'}`}>
                                     <Linkedin size={20} strokeWidth={2.5} />
                                 </a>
                             </div>
@@ -83,7 +83,7 @@ const Navbar = () => {
                     <div className="md:hidden flex items-center gap-2">
                         <button
                             onClick={() => setIsOpen(!isOpen)}
-                            className="p-2 border-2 border-pencil bg-white shadow-[2px_2px_0_0_#2d2d2d] text-pencil hover:bg-accent hover:text-white transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                            className={`p-2 border-2 transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${scrolled ? 'border-pencil bg-white shadow-[2px_2px_0_0_#2d2d2d] text-pencil hover:bg-accent hover:text-white' : 'border-white/40 bg-white/10 backdrop-blur-sm text-white hover:bg-accent hover:border-accent hover:text-white'}`}
                         >
                             {isOpen ? <X size={24} strokeWidth={3} /> : <Menu size={24} strokeWidth={3} />}
                         </button>
